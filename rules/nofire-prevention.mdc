@@ -1,9 +1,9 @@
 ---
-description: Use NOFire AI to code with production context. Assess deployment risk, check blast radius, and understand what's happening in production — all from your IDE.
+description: Use NOFire AI to code with production context. Assess deployment risk, check blast radius, and understand what's happening in production: all from your IDE.
 alwaysApply: true
 ---
 
-# NOFire AI — Code with Production Context
+# NOFire AI: Code with Production Context
 
 NOFire AI is available via MCP. See what breaks before it does.
 
@@ -35,10 +35,10 @@ Always run these checks before suggesting a merge:
 
 Use NOFire to understand what's happening in production without leaving your IDE:
 
-- `nofire_get_entity_changes(entity_name="<service>", cluster="prod", hours=24)` — recent changes + VCS activity
-- `nofire_get_entity_dependencies(entity_name="<service>", cluster="prod")` — what depends on what
-- `nofire_get_cluster_summary(cluster="prod", hours=6)` — cluster-wide overview
-- `nofire_get_recent_deploys(cluster="prod", hours=6)` — what changed cluster-wide
+- `nofire_get_entity_changes(entity_name="<service>", cluster="prod", hours=24)`: recent changes + VCS activity
+- `nofire_get_entity_dependencies(entity_name="<service>", cluster="prod")`: what depends on what
+- `nofire_get_cluster_summary(cluster="prod", hours=6)`: cluster-wide overview
+- `nofire_get_recent_deploys(cluster="prod", hours=6)`: what changed cluster-wide
 
 Use commit SHAs and PR references from changes to search the codebase and bridge production events back to code.
 

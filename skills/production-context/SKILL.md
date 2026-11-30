@@ -1,6 +1,6 @@
 ---
 name: production-context
-description: Get production context while coding — what changed recently, what broke before, what depends on what. Use when the user asks about a service, wants to understand recent changes, or needs production knowledge to make better code decisions.
+description: Get production context while coding: what changed recently, what broke before, what depends on what. Use when the user asks about a service, wants to understand recent changes, or needs production knowledge to make better code decisions.
 ---
 
 # Production Context
@@ -12,7 +12,7 @@ Code with production context. Know what's happening in production without leavin
 - User asks "what changed in X recently?"
 - User is debugging and needs to know what happened in production
 - User wants to understand how a service behaves in production
-- Before refactoring shared code — check what depends on it
+- Before refactoring shared code: check what depends on it
 - When correlating a code change with production behavior
 
 ## Instructions

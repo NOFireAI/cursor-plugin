@@ -1,24 +1,14 @@
 {
   "name": "nofire",
-  "description": "AI for Prevention — see what breaks before it does, prevent change-driven incidents, stop repeating failures",
-  "version": "1.0.0",
+  "description": "Bring NOFire AI production context into Cursor: read investigations and root causes, see services, owners, dependencies and recent changes, check a deploy's risk before you ship, and build agents for production work.",
+  "version": "1.1.0",
   "author": {
-    "name": "NOFire",
+    "name": "NOFire AI",
     "email": "support@nofire.ai"
   },
-  "homepage": "https://nofire.ai",
-  "repository": "https://github.com/nofireai/cursor-plugin",
-  "license": "MIT",
-  "keywords": [
-    "sre",
-    "reliability",
-    "incidents",
-    "deployment-risk",
-    "prevention",
-    "root-cause-analysis",
-    "change-management",
-    "kubernetes",
-    "observability"
-  ],
-  "logo": "assets/logo.svg"
+  "homepage": "https://docs.nofire.ai/mcp/getting-started",
+  "repository": "https://github.com/NOFireAI/cursor-plugin",
+  "license": "Apache-2.0",
+  "keywords": ["sre", "incidents", "deployment-risk", "root-cause-analysis", "observability", "mcp"],
+  "logo": "assets/logo.png"
 }

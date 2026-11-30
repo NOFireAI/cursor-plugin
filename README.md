@@ -1,104 +1,77 @@
-# NOFire AI — Cursor Plugin
+# NOFire AI plugin for Cursor
 
-**AI for Prevention.** See what breaks before it does. Prevent change-driven incidents. Stop repeating failures.
+[NOFire AI](https://nofire.ai) runs safe autonomous operations for production: every action starts from the right production context, then your runbooks, then your policy, then the record. This plugin brings that production context into Cursor. Ask what NOFire AI found in an investigation, what changed in a service, how risky a deploy is, or build an agent for production work, without leaving your editor.
 
-## What This Plugin Does
+The plugin connects Cursor to the NOFire AI MCP server (`https://mcp.nofire.ai/mcp`) and adds skills and rules.
 
-NOFire AI brings production context into your IDE. Before you merge, you know the risk. While you code, you know what's happening in production. When onboarding, you understand the architecture.
+## Install
 
-**No dashboards. No context switching. Code with production context.**
+1. Open **Customize**, then **Plugins**, and add NOFire AI from the [Cursor Marketplace](https://cursor.com/marketplace).
+2. Open **Customize**, then **MCPs**, find `nofire`, and click **Connect**. Your browser opens my.nofire.ai. Sign in and approve. There is no API key to create or paste.
 
-### Capabilities
+You need a NOFire AI account with connected infrastructure. See the [quickstart](https://docs.nofire.ai/quickstart).
 
-| Capability | What it does |
-|-----------|-------------|
-| **Deployment Risk** | Score risk before you deploy. Get the right rollout strategy. |
-| **Blast Radius** | See which services cascade if something fails. |
-| **Change Timeline** | What changed, when, and where — infra + code. |
-| **Past Failures** | Has this service failed before? What was the root cause? |
-| **Service Discovery** | What runs in production, how it connects, what depends on what. |
-| **Cluster Overview** | Cluster-wide health when you don't know where to start. |
+### Without the plugin
 
-## Setup
-
-### 1. Get an API token
-
-Generate an MCP token from your [NOFire AI dashboard](https://my.nofire.ai/dashboard/api-keys).
-
-### 2. Set the environment variable
-
-```bash
-export NOFIRE_API_TOKEN="your-token-here"
-```
-
-Or add it to your shell profile (`~/.zshrc`, `~/.bashrc`).
-
-### 3. Install the plugin
-
-Install from the [Cursor Marketplace](https://cursor.com/marketplace) or add manually:
-
-**Via Marketplace:** Search "NOFire" in Cursor's plugin panel.
-
-**Via MCP config** (if not using the plugin): Add to `~/.cursor/mcp.json`:
+Add this to `~/.cursor/mcp.json`, then connect the server the same way:
 
 ```json
 {
   "mcpServers": {
-    "NOFireAI": {
-      "url": "https://mcp.nofire.ai/mcp",
-      "headers": {
-        "Authorization": "Bearer ${NOFIRE_API_TOKEN}"
-      }
+    "nofire": {
+      "url": "https://mcp.nofire.ai/mcp"
     }
   }
 }
 ```
 
-### 4. Restart Cursor
+## What is included
 
-Fully quit and restart Cursor. A window reload is not enough.
+| Component | What it does |
+|---|---|
+| MCP server | Remote connection to NOFire AI, no local install. |
+| Skill `read-investigation` | Read what NOFire AI found in an incident: the root cause, its confidence, and whether a person confirmed it. |
+| Skill `assess-deployment-risk` | Score a deploy or merge, show the blast radius and recent incidents. |
+| Skill `production-context` | What changed recently, what broke before, what depends on what. |
+| Skill `discover-services` | What runs in production and how it connects. |
+| Skill `build-agent` | Build or edit an Agent Studio agent, its workflows and skills, then test it. |
+| Rules | Always-on guidance to check production context before you merge. |
 
-## What's Included
-
-| Component | Description |
-|-----------|-------------|
-| **MCP Server** | Remote connection to NOFire AI — no local install needed |
-| **Rules** | Always-on guidance for prevention-first development |
-| **Skills** | Guided workflows: deployment risk, production context, service discovery |
-
-## Try It
+## Try it
 
 ```
-What's the deployment risk for payment-service?
+Why did payment-service page last night?
+```
+
+```
+What is the deployment risk for payment-service?
 ```
 
 ```
 What changed in payment-service in the last 24 hours?
 ```
 
-```
-Has checkout-service failed before? What was the root cause?
-```
+## Data and network
 
-```
-Show me the dependencies of api-gateway
-```
+- The plugin ships configuration, rules and skill text only. It has no scripts, hooks, executables or dependencies, and it runs nothing on your machine.
+- The only network destination it declares is the NOFire AI MCP server, `https://mcp.nofire.ai/mcp`. Sign-in happens in your browser on `https://my.nofire.ai` with OAuth. The plugin never sees or stores your password.
+- What you can read or change follows your role in NOFire AI. The `build-agent` skill tells you what it will save and waits for your yes first.
+- The plugin does not store data itself. Tool results are part of your conversation, so they are handled by Cursor and your model provider under your own plan and settings. NOFire AI handles your account data under its [privacy policy](https://www.nofire.ai/policy).
 
-## Prerequisites
+## Troubleshooting
 
-- [NOFire AI account](https://nofire.ai) with connected infrastructure
-- NOFire AI Edge agent deployed or observability tools connected
-- MCP API token from dashboard
-
-## Security
-
-MCP tokens are **read-only**. They cannot modify infrastructure, trigger deployments, or execute commands.
+- If the first connect fails, click **Connect** again.
+- To reset, remove the server in **Customize**, then **MCPs**, and connect again.
 
 ## Links
 
 - [Documentation](https://docs.nofire.ai/mcp/getting-started)
-- [API Token Guide](https://docs.nofire.ai/mcp/api-keys)
 - [NOFire AI](https://nofire.ai)
+- Support: support@nofire.ai
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE).
 
 ## AI policy
 
