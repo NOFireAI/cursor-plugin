@@ -52,7 +52,7 @@ Show which downstream services would be affected by a failure.
 nofire_find_related_incidents(entity_name="<service>", cluster="prod", days=30)
 ```
 
-Warn if the service had recent failures — deploying into an unstable service compounds risk.
+Warn if the service had recent failures: deploying into an unstable service compounds risk.
 
 ### 5. Summarize for the user
 
